@@ -54,7 +54,7 @@ window#waybar {
   background: transparent;
   border-radius: 8px;
 }
-#workspaces button.focused {
+#workspaces button.focused, #workspaces button.active {
   color: #ffffff;
   background: rgba(47, 107, 255, 0.85);
   box-shadow: 0 0 10px rgba(47, 107, 255, 0.8);
@@ -80,7 +80,7 @@ window#waybar {
   letter-spacing: 2px;
   padding: 0 14px;
 }
-#cpu, #memory, #temperature, #pulseaudio, #network, #tray, #custom-ajustes {
+#cpu, #memory, #temperature, #pulseaudio, #network, #tray, #custom-avisos {
   padding: 0 9px;
   color: #9fb0cc;
 }

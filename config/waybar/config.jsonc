@@ -1,5 +1,5 @@
 // waybar: dos barras flotantes (github.com/icalvete/dotfiles, config/waybar)
-//  - arriba: escritorios, hora y estado del sistema
+//  - arriba: escritorios, hora, estado del sistema, bandeja y ajustes rápidos (swaync)
 //  - abajo, en el centro: el dock (lanzador, aplicaciones fijadas y ventanas abiertas).
 //    Las fijadas las escribe «fijar» en dock.json, que no va al repo.
 [
@@ -12,10 +12,10 @@
     "margin-left": 10,
     "margin-right": 10,
     "spacing": 8,
-    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-left": ["ext/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "network", "tray", "custom/ajustes"],
-    "sway/workspaces": { "disable-scroll": true, "format": "{name}" },
+    "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "network", "tray", "custom/avisos"],
+    "ext/workspaces": { "format": "{name}", "on-click": "activate", "sort-by-id": true },
     "clock": {
       "format": "{:%H:%M}",
       "format-alt": "{:%A %d · %H:%M}",
@@ -39,10 +39,20 @@
       "on-click-right": "nm-connection-editor"
     },
     "tray": { "spacing": 8 },
-    "custom/ajustes": {
-      "format": "⚙",
-      "tooltip-format": "Ajustes (Super+,)",
-      "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center"
+    "custom/avisos": {
+      "tooltip-format": "Ajustes rápidos y avisos (Super+A) · derecho: no molestar",
+      "format": "{icon}",
+      "format-icons": {
+        "none": "⚙", "notification": "⚙•",
+        "dnd-none": "⚙ ∅", "dnd-notification": "⚙•∅",
+        "inhibited-none": "⚙", "inhibited-notification": "⚙•",
+        "dnd-inhibited-none": "⚙ ∅", "dnd-inhibited-notification": "⚙•∅"
+      },
+      "return-type": "json",
+      "exec": "swaync-client -swb",
+      "on-click": "swaync-client -t -sw",
+      "on-click-right": "swaync-client -d -sw",
+      "escape": true
     }
   },
   {
@@ -60,7 +70,7 @@
       "icon-size": 22,
       "icon-theme": "Yaru-blue-dark",
       "tooltip-format": "{title}",
-      "on-click": "activate",
+      "on-click": "minimize-raise",
       "on-click-middle": "close"
     }
   }

@@ -1,0 +1,20 @@
+# swaylock: negro liso con anillo cobalto (github.com/icalvete/dotfiles, config/swaylock)
+color=000000
+indicator-radius=90
+indicator-thickness=4
+ring-color=2f6bff
+key-hl-color=7aa2ff
+bs-hl-color=ff4d6d
+inside-color=04060cdd
+line-color=00000000
+separator-color=00000000
+text-color=b8c4d9
+ring-ver-color=7aa2ff
+inside-ver-color=04060cdd
+text-ver-color=7aa2ff
+ring-wrong-color=ff4d6d
+inside-wrong-color=04060cdd
+text-wrong-color=ff4d6d
+ring-clear-color=38c6f4
+font=JetBrains Mono
+show-failed-attempts

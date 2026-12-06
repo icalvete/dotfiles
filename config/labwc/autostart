@@ -1,0 +1,13 @@
+# labwc: lo que arranca con la sesión (github.com/icalvete/dotfiles, config/labwc)
+# Pantallas: HDMI-A-1 a la izquierda, DP-3 a la derecha (solo en hastur; en otra máquina no hace nada)
+wlr-randr --output HDMI-A-1 --pos 0,0 --output DP-3 --pos 1920,0 >/dev/null 2>&1
+swaybg -c '#000000' >/dev/null 2>&1 &
+waybar >/dev/null 2>&1 &
+swaync >/dev/null 2>&1 &
+nm-applet --indicator >/dev/null 2>&1 &
+blueman-applet >/dev/null 2>&1 &
+# 10 min: bloquea; 15 min: apaga las pantallas
+swayidle -w \
+  timeout 600 'swaylock -f' \
+  timeout 900 'wlopm --off \*' resume 'wlopm --on \*' \
+  before-sleep 'swaylock -f' >/dev/null 2>&1 &

@@ -1,0 +1,53 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "_comment": "swaync: ajustes rápidos y notificaciones (github.com/icalvete/dotfiles, config/swaync)",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "control-center-margin-top": 10,
+  "control-center-margin-right": 10,
+  "control-center-margin-bottom": 10,
+  "control-center-width": 380,
+  "notification-window-width": 360,
+  "timeout": 8,
+  "timeout-low": 4,
+  "timeout-critical": 0,
+  "fit-to-screen": false,
+  "hide-on-clear": false,
+  "keyboard-shortcuts": true,
+  "image-visibility": "when-available",
+  "widgets": ["title", "buttons-grid", "volume", "mpris", "dnd", "notifications"],
+  "widget-config": {
+    "title": { "text": "Ajustes rápidos", "clear-all-button": true, "button-text": "Borrar" },
+    "dnd": { "text": "No molestar" },
+    "volume": { "label": "  ", "show-per-app": false },
+    "mpris": { "image-size": 64 },
+    "buttons-grid": {
+      "actions": [
+        {
+          "label": "Wifi",
+          "type": "toggle",
+          "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && nmcli radio wifi on || nmcli radio wifi off'",
+          "update-command": "sh -c '[ \"$(nmcli radio wifi)\" = enabled ] && echo true || echo false'"
+        },
+        {
+          "label": "Bluetooth",
+          "type": "toggle",
+          "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && bluetoothctl power on || bluetoothctl power off'",
+          "update-command": "sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && echo true || echo false'"
+        },
+        {
+          "label": "VPN Fluzo",
+          "type": "toggle",
+          "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && nmcli connection up fluzo-icalvete || nmcli connection down fluzo-icalvete'",
+          "update-command": "sh -c 'nmcli -t -f NAME connection show --active | grep -qx fluzo-icalvete && echo true || echo false'"
+        },
+        { "label": "Red…", "command": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center network" },
+        { "label": "Sonido…", "command": "pavucontrol" },
+        { "label": "Ajustes…", "command": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center" },
+        { "label": "Bloquear", "command": "swaylock -f" }
+      ]
+    }
+  }
+}

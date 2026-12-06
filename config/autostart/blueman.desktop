@@ -1,0 +1,7 @@
+[Desktop Entry]
+# blueman arranca su icono en cualquier sesión, también en GNOME (que ya tiene el suyo).
+# Aquí se oculta; labwc lo lanza desde su propio autostart. (github.com/icalvete/dotfiles)
+Type=Application
+Name=Blueman Applet
+Exec=blueman-applet
+Hidden=true

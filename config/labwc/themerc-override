@@ -1,0 +1,41 @@
+# labwc: tema negro y cobalto, encima del tema por defecto (github.com/icalvete/dotfiles)
+border.width: 1
+padding.height: 5
+titlebar.height: 26
+
+window.active.border.color: #2f6bff
+window.inactive.border.color: #1a2338
+window.active.title.bg.color: #070b16
+window.inactive.title.bg.color: #04060c
+window.active.label.text.color: #c9d6ff
+window.inactive.label.text.color: #5b6a87
+window.label.text.justify: center
+window.active.button.unpressed.image.color: #7aa2ff
+window.inactive.button.unpressed.image.color: #3a4866
+window.active.button.hover.bg.color: #2f6bff33
+window.active.shadow.size: 18
+window.inactive.shadow.size: 10
+window.active.shadow.color: #2f6bff40
+window.inactive.shadow.color: #00000080
+
+menu.overlap.x: 0
+menu.width.min: 200
+menu.items.bg.color: #060a16
+menu.items.text.color: #b8c4d9
+menu.items.active.bg.color: #2f6bff
+menu.items.active.text.color: #ffffff
+menu.separator.color: #1a2338
+menu.border.width: 1
+menu.border.color: #2f6bff
+
+osd.bg.color: #060a16
+osd.border.color: #2f6bff
+osd.border.width: 1
+osd.label.text.color: #c9d6ff
+osd.window-switcher.style-classic.item.active.bg.color: #2f6bff33
+osd.window-switcher.style-classic.item.active.border.color: #2f6bff
+
+snapping.overlay.region.bg.color: #2f6bff22
+snapping.overlay.region.border.color: #2f6bff
+snapping.overlay.edge.bg.color: #2f6bff22
+snapping.overlay.edge.border.color: #2f6bff

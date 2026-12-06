@@ -1,0 +1,7 @@
+# labwc: entorno de la sesión (github.com/icalvete/dotfiles, config/labwc)
+XKB_DEFAULT_LAYOUT=es
+XCURSOR_THEME=Yaru
+XCURSOR_SIZE=24
+# Firefox y Chrome en Wayland nativo
+MOZ_ENABLE_WAYLAND=1
+ELECTRON_OZONE_PLATFORM_HINT=auto
