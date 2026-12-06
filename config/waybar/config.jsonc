@@ -1,5 +1,5 @@
 // waybar: dos barras flotantes (github.com/icalvete/dotfiles, config/waybar)
-//  - arriba: escritorios, hora, estado del sistema, bandeja y ajustes rápidos (swaync)
+//  - arriba: escritorios, hora, volumen, red, bandeja y ajustes rápidos (swaync)
 //  - abajo, en el centro: el dock (lanzador, aplicaciones fijadas y ventanas abiertas).
 //    Las fijadas las escribe «fijar» en dock.json, que no va al repo.
 [
@@ -14,16 +14,13 @@
     "spacing": 8,
     "modules-left": ["ext/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "network", "tray", "custom/avisos"],
+    "modules-right": ["pulseaudio", "network", "tray", "custom/avisos"],
     "ext/workspaces": { "format": "{name}", "on-click": "activate", "sort-by-id": true },
     "clock": {
       "format": "{:%H:%M}",
       "format-alt": "{:%A %d · %H:%M}",
       "tooltip": false
     },
-    "cpu": { "format": "CPU {usage:>2}%", "interval": 3 },
-    "memory": { "format": "MEM {used:0.1f}G", "interval": 5 },
-    "temperature": { "format": "{temperatureC}°", "critical-threshold": 80 },
     "pulseaudio": {
       "format": "VOL {volume}%",
       "format-muted": "VOL —",
