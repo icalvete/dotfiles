@@ -44,8 +44,8 @@
   </desktops>
 
   <focus>
-    <followMouse>no</followMouse>
-    <raiseOnFocus>yes</raiseOnFocus>
+    <followMouse>yes</followMouse>
+    <raiseOnFocus>no</raiseOnFocus>
   </focus>
 
   <!-- Claude Desktop y Chrome dibujan su propio título sin botón de minimizar: labwc les pone el suyo -->
