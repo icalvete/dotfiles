@@ -15,8 +15,8 @@
       <layout>icon:iconify,max,close</layout>
       <showTitle>yes</showTitle>
     </titlebar>
-    <font place="ActiveWindow"><name>JetBrains Mono</name><size>10</size><weight>bold</weight></font>
-    <font place="InactiveWindow"><name>JetBrains Mono</name><size>10</size></font>
+    <font place="ActiveWindow"><name>JetBrains Mono</name><size>9</size><weight>bold</weight></font>
+    <font place="InactiveWindow"><name>JetBrains Mono</name><size>9</size></font>
     <font place="MenuItem"><name>JetBrains Mono</name><size>10</size></font>
     <font place="OnScreenDisplay"><name>JetBrains Mono</name><size>11</size></font>
   </theme>

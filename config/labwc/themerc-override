@@ -1,6 +1,8 @@
 # labwc: tema negro y cobalto, encima del tema por defecto (github.com/icalvete/dotfiles)
 border.width: 1
-padding.height: 5
+padding.height: 1
+window.button.width: 20
+window.button.height: 18
 
 window.active.border.color: #2f6bff
 window.inactive.border.color: #1a2338
