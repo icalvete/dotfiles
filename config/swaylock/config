@@ -1,6 +1,5 @@
-# swaylock: fondo de sway desenfocado no se puede (swaylock no desenfoca); negro con anillo cobalto
-image=~/.config/sway/wallpaper.png
-scaling=fill
+# swaylock: negro liso con anillo cobalto (github.com/icalvete/dotfiles, config/swaylock)
+color=000000
 indicator-radius=90
 indicator-thickness=4
 ring-color=2f6bff

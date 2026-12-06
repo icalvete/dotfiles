@@ -41,9 +41,8 @@ client.focused_inactive $dim     $bg      $mute  $dim       $dim
 client.unfocused        $dim     $bg      $mute  $dim       $dim
 client.urgent           $urgent  $bg      $fg    $urgent    $urgent
 
-# Pantallas: fondo propio (wallpaper.png, generado por wallpaper.py). La posición de cada
-# monitor se ajusta con swaymsg -t get_outputs.
-output * bg ~/.config/sway/wallpaper.png fill
+# Pantallas: fondo negro liso. La posición de cada monitor se ajusta con swaymsg -t get_outputs.
+output * bg #000000 solid_color
 
 # Monitores de hastur, por número de serie (no cambia si se cambian los cables):
 # el que va por HDMI a la izquierda y el de DisplayPort a la derecha.
