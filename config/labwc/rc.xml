@@ -8,7 +8,6 @@
   <placement><policy>cascade</policy></placement>
 
   <theme>
-    <name></name>
     <cornerRadius>10</cornerRadius>
     <keepBorder>yes</keepBorder>
     <dropShadows>yes</dropShadows>
@@ -23,7 +22,8 @@
   </theme>
 
   <!-- Alt+Tab con vista previa de la ventana -->
-  <windowSwitcher show="yes" preview="yes" outlines="yes" allWorkspaces="yes">
+  <windowSwitcher preview="yes" outlines="yes" allWorkspaces="yes">
+    <osd show="yes"/>
     <fields>
       <field content="icon" width="5%"/>
       <field content="title" width="95%"/>
@@ -32,7 +32,7 @@
 
   <!-- Arrastrar al borde: mitades; arriba: maximizar; a las esquinas: cuartos -->
   <snapping>
-    <range>12</range>
+    <range inner="12" outer="12"/>
     <overlay><enabled>yes</enabled></overlay>
     <topMaximize>yes</topMaximize>
     <cornerRange>60</cornerRange>

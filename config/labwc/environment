@@ -1,7 +1,9 @@
 # labwc: entorno de la sesión (github.com/icalvete/dotfiles, config/labwc)
 XKB_DEFAULT_LAYOUT=es
-XCURSOR_THEME=Yaru
+XCURSOR_THEME=Adwaita
 XCURSOR_SIZE=24
 # Firefox y Chrome en Wayland nativo
 MOZ_ENABLE_WAYLAND=1
 ELECTRON_OZONE_PLATFORM_HINT=auto
+# Aplicaciones GTK en oscuro con acento azul (en GNOME manda su propio ajuste)
+GTK_THEME=Yaru-blue-dark
