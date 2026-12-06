@@ -1,6 +1,6 @@
 #!/bin/bash
-# Enlaza en ~/.config la configuración de escritorio de este repo (sway, waybar, foot,
-# fuzzel, mako, swaylock, btop, fastfetch). Solo toca esas carpetas.
+# Enlaza en ~/.config la configuración de escritorio de este repo (waybar, foot,
+# fuzzel, btop, fastfetch). Solo toca esas carpetas.
 #   ./link-config.sh             enlaza; si ya hay una carpeta de verdad, la aparta
 #                                como <carpeta>.antes-<fecha> y no la borra
 #   ./link-config.sh --uninstall quita solo los enlaces que apuntan a este repo y
@@ -8,7 +8,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-APPS=(sway waybar foot fuzzel mako swaylock btop fastfetch)
+APPS=(waybar foot fuzzel btop fastfetch)
 DATE="$(date +%Y%m%d%H%M%S)"
 mkdir -p "$HOME/.config"
 
