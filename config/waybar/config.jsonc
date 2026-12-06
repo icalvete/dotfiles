@@ -5,6 +5,8 @@
 [
   {
     "name": "arriba",
+    // Solo en una pantalla: en hastur, la izquierda (en las demás máquinas, en todas)
+    "output": ["!DP-3"],
     "layer": "top",
     "position": "top",
     "height": 30,
