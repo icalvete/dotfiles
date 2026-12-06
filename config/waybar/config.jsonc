@@ -5,8 +5,8 @@
 [
   {
     "name": "arriba",
-    // Solo en una pantalla: en hastur, la izquierda (en las demás máquinas, en todas)
-    "output": "!DP-3",
+    // Solo en una pantalla: en hastur, la derecha (en las demás máquinas, en todas)
+    "output": "!HDMI-A-1",
     "layer": "top",
     "position": "top",
     "height": 30,
