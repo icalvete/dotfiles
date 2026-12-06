@@ -93,3 +93,10 @@ window#waybar.dock .modules-center {
   padding: 0 10px;
   border-radius: 16px;
 }
+/* En el dock, los lados vacíos no se dibujan (si no, salen dos rayitas en las esquinas) */
+window#waybar.dock .modules-left,
+window#waybar.dock .modules-right {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
