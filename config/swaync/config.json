@@ -80,5 +80,12 @@
       ]
     },
     "notifications": {}
+  },
+  "notification-visibility": {
+    "claude-ai-en-chrome": {
+      "state": "muted",
+      "app-name": "^Google Chrome$",
+      "body": "^claude\\.ai"
+    }
   }
 }
