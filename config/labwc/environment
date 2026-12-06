@@ -5,5 +5,6 @@ XCURSOR_SIZE=24
 # Firefox y Chrome en Wayland nativo
 MOZ_ENABLE_WAYLAND=1
 ELECTRON_OZONE_PLATFORM_HINT=auto
-# Aplicaciones GTK en oscuro con acento azul (en GNOME manda su propio ajuste)
-GTK_THEME=Yaru-blue-dark
+# Modo oscuro para las aplicaciones de libadwaita (Nautilus, calculadora…). Sin portal de
+# ajustes no lo leen de GNOME. GTK_THEME no: rompe libadwaita (sin fondo ni selección).
+ADW_DEBUG_COLOR_SCHEME=prefer-dark
