@@ -1,0 +1,149 @@
+# sway: negro y azul cobalto. Vive en github.com/icalvete/dotfiles (config/sway/config),
+# enlazado en ~/.config/sway por link-config.sh. Recargar: Super+Shift+c.
+
+set $mod Mod4
+set $left h
+set $down j
+set $up k
+set $right l
+set $term foot
+set $menu fuzzel
+
+# Colores
+set $black   #04060c
+set $bg      #04060c
+set $cobalt  #2f6bff
+set $cobalt2 #7aa2ff
+set $dim     #121a2e
+set $fg      #b8c4d9
+set $urgent  #ff4d6d
+
+font pango:JetBrains Mono 10
+
+# Ventanas: borde de 1 px, huecos amplios y sin barra de título
+default_border pixel 1
+default_floating_border pixel 1
+gaps inner 12
+gaps outer 10
+gaps top 4
+smart_gaps off
+
+#                       borde    fondo    texto  indicador  borde hijo
+client.focused          $cobalt  $bg      $fg    $cobalt2   $cobalt
+client.focused_inactive $dim     $bg      $fg    $dim       $dim
+client.unfocused        $dim     $black   $fg    $dim       $dim
+client.urgent           $urgent  $bg      $fg    $urgent    $urgent
+
+# Pantallas: fondo propio (wallpaper.png, generado por wallpaper.py). La posición de cada
+# monitor se ajusta con swaymsg -t get_outputs.
+output * bg ~/.config/sway/wallpaper.png fill
+
+# Teclado español, como en GNOME
+input type:keyboard {
+    xkb_layout es
+}
+
+# Bloqueo y apagado de pantalla por inactividad (10 min bloquea, 15 apaga)
+exec swayidle -w \
+    timeout 600 'swaylock -f' \
+    timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep 'swaylock -f'
+
+# Notificaciones
+exec mako
+
+# Teclas
+bindsym $mod+Return exec $term
+bindsym $mod+d exec $menu
+# Aplicaciones de uso diario
+bindsym $mod+g exec google-chrome
+bindsym $mod+c exec claude-desktop
+bindsym $mod+o exec code
+bindsym $mod+n exec nautilus
+bindsym $mod+Shift+q kill
+bindsym $mod+Escape exec swaylock -f
+floating_modifier $mod normal
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaynag -t warning -m '¿Salir de sway?' -B 'Sí, salir' 'swaymsg exit'
+
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+mode "resize" {
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# Capturas: Impr pantalla entera, Shift+Impr una zona; van al portapapeles y a la carpeta de imágenes
+bindsym Print exec grim - | tee $(xdg-user-dir PICTURES)/captura-$(date +%Y%m%d-%H%M%S).png | wl-copy
+bindsym Shift+Print exec grim -g "$(slurp)" - | tee $(xdg-user-dir PICTURES)/captura-$(date +%Y%m%d-%H%M%S).png | wl-copy
+
+# Volumen y brillo (PipeWire)
+bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+
+# Barra
+bar {
+    swaybar_command waybar
+}
+
+# Lo que trae Ubuntu: systemd y D-Bus (portales, llavero) reciben el entorno de la sesión
+include /etc/sway/config.d/*

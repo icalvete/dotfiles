@@ -1,0 +1,19 @@
+// fastfetch: logo pequeño y colores cobalto (github.com/icalvete/dotfiles, config/fastfetch)
+{
+  "logo": { "type": "small", "color": { "1": "blue", "2": "bright_blue" } },
+  "display": { "separator": "  ", "color": { "keys": "bright_blue", "title": "white" } },
+  "modules": [
+    "title",
+    { "type": "custom", "format": "─────────────────────────" },
+    { "type": "os", "key": "os  " },
+    { "type": "kernel", "key": "ker " },
+    { "type": "wm", "key": "wm  " },
+    { "type": "terminal", "key": "term" },
+    { "type": "cpu", "key": "cpu " },
+    { "type": "gpu", "key": "gpu " },
+    { "type": "memory", "key": "mem " },
+    { "type": "uptime", "key": "up  " },
+    "break",
+    "colors"
+  ]
+}

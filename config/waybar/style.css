@@ -1,0 +1,89 @@
+/* waybar flotante: píldoras translúcidas, borde cobalto fino y brillo en lo activo */
+* {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  min-height: 0;
+}
+window#waybar {
+  background: transparent;
+  color: #b8c4d9;
+}
+.modules-left, .modules-center, .modules-right {
+  background: rgba(6, 10, 22, 0.72);
+  border: 1px solid rgba(47, 107, 255, 0.35);
+  border-radius: 12px;
+  padding: 0 6px;
+}
+#custom-apps {
+  color: #7aa2ff;
+  font-weight: 700;
+  padding: 0 10px 0 8px;
+}
+#custom-apps:hover {
+  color: #ffffff;
+}
+#dock {
+  margin-right: 6px;
+  padding-right: 6px;
+  border-right: 1px solid rgba(47, 107, 255, 0.35);
+}
+#dock image {
+  padding: 0 6px;
+  margin: 4px 0;
+}
+#dock image:hover {
+  background: rgba(47, 107, 255, 0.25);
+  border-radius: 8px;
+}
+#taskbar button {
+  padding: 0 6px;
+  margin: 4px 1px;
+  border-radius: 8px;
+  border-bottom: 2px solid transparent;
+}
+#taskbar button.active {
+  border-bottom: 2px solid #2f6bff;
+  background: rgba(47, 107, 255, 0.18);
+}
+#workspaces button {
+  padding: 0 9px;
+  margin: 4px 2px;
+  color: #56657f;
+  background: transparent;
+  border-radius: 8px;
+}
+#workspaces button.focused {
+  color: #ffffff;
+  background: rgba(47, 107, 255, 0.85);
+  box-shadow: 0 0 10px rgba(47, 107, 255, 0.8);
+}
+#workspaces button:hover {
+  color: #ffffff;
+  background: rgba(47, 107, 255, 0.25);
+}
+#workspaces button.urgent {
+  background: #ff4d6d;
+  color: #ffffff;
+}
+#mode {
+  color: #04060c;
+  background: #7aa2ff;
+  border-radius: 8px;
+  margin: 4px 2px;
+  padding: 0 8px;
+}
+#clock {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 0 14px;
+}
+#cpu, #memory, #temperature, #pulseaudio, #network, #tray {
+  padding: 0 9px;
+  color: #9fb0cc;
+}
+#temperature.critical {
+  color: #ff4d6d;
+}

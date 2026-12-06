@@ -1,0 +1,15 @@
+# mako: notificaciones translúcidas (github.com/icalvete/dotfiles, config/mako)
+font=JetBrains Mono 10
+background-color=#060a16e0
+text-color=#b8c4d9
+border-color=#2f6bff99
+border-size=1
+border-radius=12
+padding=14
+margin=12
+width=360
+default-timeout=8000
+
+[urgency=high]
+border-color=#ff4d6d
+default-timeout=0

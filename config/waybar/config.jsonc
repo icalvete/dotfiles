@@ -1,0 +1,45 @@
+// waybar flotante, en «píldoras» (github.com/icalvete/dotfiles, config/waybar)
+{
+  // Las aplicaciones fijadas (group/dock) las escribe «fijar» en dock.json, que no va al repo.
+  "include": ["~/.config/waybar/dock.json"],
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "margin-top": 10,
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 8,
+  "modules-left": ["custom/apps", "group/dock", "wlr/taskbar", "sway/workspaces", "sway/mode"],
+  "modules-center": ["clock"],
+  "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "network", "tray"],
+  "custom/apps": { "format": "◆ apps", "on-click": "fuzzel", "tooltip": false },
+  "sway/workspaces": { "disable-scroll": true, "format": "{name}" },
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 20,
+    "icon-theme": "Yaru-blue-dark",
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close"
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%A %d · %H:%M}",
+    "tooltip": false
+  },
+  "cpu": { "format": "CPU {usage:>2}%", "interval": 3 },
+  "memory": { "format": "MEM {used:0.1f}G", "interval": 5 },
+  "temperature": { "format": "{temperatureC}°", "critical-threshold": 80 },
+  "pulseaudio": {
+    "format": "VOL {volume}%",
+    "format-muted": "VOL —",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "network": {
+    "format-ethernet": "NET ●",
+    "format-wifi": "NET {signalStrength}%",
+    "format-disconnected": "NET ○",
+    "tooltip-format": "{ifname} · {ipaddr}"
+  },
+  "tray": { "spacing": 8 }
+}
