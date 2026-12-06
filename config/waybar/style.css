@@ -80,7 +80,7 @@ window#waybar {
   letter-spacing: 2px;
   padding: 0 14px;
 }
-#cpu, #memory, #temperature, #pulseaudio, #network, #tray {
+#cpu, #memory, #temperature, #pulseaudio, #network, #tray, #custom-ajustes {
   padding: 0 9px;
   color: #9fb0cc;
 }

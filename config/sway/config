@@ -63,9 +63,14 @@ exec swayidle -w \
 # Notificaciones
 exec mako
 
+# Red, wifi y VPN en la bandeja (nm-applet, de network-manager-applet)
+exec nm-applet --indicator
+
 # Teclas
 bindsym $mod+Return exec $term
 bindsym $mod+d exec $menu
+# Ajustes de GNOME (red, wifi, VPN, sonido, pantallas...) fuera de GNOME
+bindsym $mod+comma exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 # Aplicaciones de uso diario
 bindsym $mod+g exec google-chrome
 bindsym $mod+c exec claude-desktop

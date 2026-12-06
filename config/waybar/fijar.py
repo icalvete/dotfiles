@@ -21,7 +21,7 @@ HERE = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "wayba
 LIST = HERE / "fijadas"
 DOCK = HERE / "dock.json"
 ICON_THEME = "Yaru-blue-dark"
-ICON_SIZE = 28
+ICON_SIZE = 22
 
 
 def data_dirs():

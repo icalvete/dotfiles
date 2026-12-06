@@ -14,7 +14,7 @@
     "spacing": 8,
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-center": ["clock"],
-    "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "network", "tray"],
+    "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "network", "tray", "custom/ajustes"],
     "sway/workspaces": { "disable-scroll": true, "format": "{name}" },
     "clock": {
       "format": "{:%H:%M}",
@@ -27,29 +27,37 @@
     "pulseaudio": {
       "format": "VOL {volume}%",
       "format-muted": "VOL —",
-      "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+      "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "on-click-right": "pavucontrol"
     },
     "network": {
       "format-ethernet": "NET ●",
       "format-wifi": "NET {signalStrength}%",
       "format-disconnected": "NET ○",
-      "tooltip-format": "{ifname} · {ipaddr}"
+      "tooltip-format": "{ifname} · {ipaddr}\nclic: red, wifi y VPN · derecho: conexiones",
+      "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center network",
+      "on-click-right": "nm-connection-editor"
     },
-    "tray": { "spacing": 8 }
+    "tray": { "spacing": 8 },
+    "custom/ajustes": {
+      "format": "⚙",
+      "tooltip-format": "Ajustes (Super+,)",
+      "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center"
+    }
   },
   {
     "name": "dock",
     "include": ["~/.config/waybar/dock.json"],
     "layer": "top",
     "position": "bottom",
-    "height": 46,
+    "height": 36,
     "margin-bottom": 10,
     "spacing": 6,
     "modules-center": ["custom/apps", "group/dock", "wlr/taskbar"],
     "custom/apps": { "format": "◆", "on-click": "fuzzel", "tooltip": false },
     "wlr/taskbar": {
       "format": "{icon}",
-      "icon-size": 28,
+      "icon-size": 22,
       "icon-theme": "Yaru-blue-dark",
       "tooltip-format": "{title}",
       "on-click": "activate",
