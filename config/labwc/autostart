@@ -1,6 +1,9 @@
 # labwc: lo que arranca con la sesión (github.com/icalvete/dotfiles, config/labwc)
 # Pantallas: HDMI-A-1 a la izquierda, DP-3 a la derecha (solo en hastur; en otra máquina no hace nada)
 wlr-randr --output HDMI-A-1 --pos 0,0 --output DP-3 --pos 1920,0 >/dev/null 2>&1
+# Las apps que arranca D-Bus (Nautilus…) no heredan config/labwc/environment: modo oscuro
+# de libadwaita también para ellas (en GNOME no molesta: allí ya es oscuro)
+dbus-update-activation-environment --systemd ADW_DEBUG_COLOR_SCHEME=prefer-dark
 swaybg -c '#000000' >/dev/null 2>&1 &
 waybar >/dev/null 2>&1 &
 swaync >/dev/null 2>&1 &
