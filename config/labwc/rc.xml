@@ -48,9 +48,10 @@
     <raiseOnFocus>yes</raiseOnFocus>
   </focus>
 
-  <!-- Claude Desktop dibuja su propio título sin botón de minimizar: labwc le pone el suyo -->
+  <!-- Claude Desktop y Chrome dibujan su propio título sin botón de minimizar: labwc les pone el suyo -->
   <windowRules>
     <windowRule identifier="com.anthropic.Claude" serverDecoration="yes"/>
+    <windowRule identifier="google-chrome" serverDecoration="yes"/>
   </windowRules>
 
   <keyboard>
