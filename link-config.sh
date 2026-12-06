@@ -8,7 +8,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-APPS=(labwc waybar swaync foot fuzzel swaylock btop fastfetch)
+APPS=(labwc waybar swaync foot fuzzel swaylock btop fastfetch xdg-desktop-portal)
 # Ficheros sueltos dentro de carpetas que pueden tener más cosas (se enlaza solo el fichero)
 FILES=(autostart/blueman.desktop)
 DATE="$(date +%Y%m%d%H%M%S)"
