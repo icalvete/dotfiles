@@ -48,6 +48,11 @@
     <raiseOnFocus>yes</raiseOnFocus>
   </focus>
 
+  <!-- Claude Desktop dibuja su propio título sin botón de minimizar: labwc le pone el suyo -->
+  <windowRules>
+    <windowRule identifier="com.anthropic.Claude" serverDecoration="yes"/>
+  </windowRules>
+
   <keyboard>
     <default/>
     <keybind key="W-Return"><action name="Execute" command="foot"/></keybind>
