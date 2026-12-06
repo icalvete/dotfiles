@@ -45,6 +45,11 @@ client.urgent           $urgent  $bg      $fg    $urgent    $urgent
 # monitor se ajusta con swaymsg -t get_outputs.
 output * bg ~/.config/sway/wallpaper.png fill
 
+# Monitores de hastur, por número de serie (no cambia si se cambian los cables):
+# el que va por HDMI a la izquierda y el de DisplayPort a la derecha.
+output "Dell Inc. DELL U2412M 0FFXD35725HS" position 0 0
+output "Dell Inc. DELL U2412M 0FFXD35725GS" position 1920 0
+
 # Teclado español, como en GNOME
 input type:keyboard {
     xkb_layout es
