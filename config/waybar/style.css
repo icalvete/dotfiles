@@ -18,8 +18,8 @@ window#waybar {
 }
 #custom-apps {
   color: #7aa2ff;
-  font-weight: 700;
-  padding: 0 10px 0 8px;
+  font-size: 20px;
+  padding: 0 14px 0 12px;
 }
 #custom-apps:hover {
   color: #ffffff;
@@ -30,15 +30,15 @@ window#waybar {
   border-right: 1px solid rgba(47, 107, 255, 0.35);
 }
 #dock image {
-  padding: 0 6px;
-  margin: 4px 0;
+  padding: 0 8px;
+  margin: 5px 0;
 }
 #dock image:hover {
   background: rgba(47, 107, 255, 0.25);
   border-radius: 8px;
 }
 #taskbar button {
-  padding: 0 6px;
+  padding: 0 8px;
   margin: 4px 1px;
   border-radius: 8px;
   border-bottom: 2px solid transparent;
@@ -86,4 +86,10 @@ window#waybar {
 }
 #temperature.critical {
   color: #ff4d6d;
+}
+
+/* El dock de abajo: más aire alrededor de los iconos */
+window#waybar.dock .modules-center {
+  padding: 0 10px;
+  border-radius: 16px;
 }
