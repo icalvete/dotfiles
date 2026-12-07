@@ -1,0 +1,8 @@
+[Desktop Entry]
+# En GNOME, escala de texto 0.85 y letra 11, como siempre. labwc pone las suyas desde su
+# autostart (aspecto labwc). (github.com/icalvete/dotfiles, config/labwc/aspecto.sh)
+Type=Application
+Name=Aspecto de GNOME
+Exec=sh -c '"$HOME/.local/bin/aspecto" gnome'
+OnlyShowIn=GNOME;
+NoDisplay=true

@@ -1,6 +1,7 @@
 #!/bin/bash
 # Enlaza en ~/.config la configuración de escritorio de este repo (labwc, waybar, swaync,
-# foot, fuzzel, swaylock, btop, fastfetch) y ~/.config/autostart/blueman.desktop. Solo toca eso.
+# foot, fuzzel, swaylock, btop, fastfetch), los gtk.css de GTK 3 y 4, ~/.config/autostart
+# (blueman y aspecto-gnome) y las órdenes fijar y aspecto en ~/.local/bin. Solo toca eso.
 #   ./link-config.sh             enlaza; si ya hay una carpeta de verdad, la aparta
 #                                como <carpeta>.antes-<fecha> y no la borra
 #   ./link-config.sh --uninstall quita solo los enlaces que apuntan a este repo y
@@ -10,7 +11,9 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")" && pwd)"
 APPS=(labwc waybar swaync foot fuzzel swaylock btop fastfetch xdg-desktop-portal)
 # Ficheros sueltos dentro de carpetas que pueden tener más cosas (se enlaza solo el fichero)
-FILES=(autostart/blueman.desktop)
+FILES=(autostart/blueman.desktop autostart/aspecto-gnome.desktop gtk-3.0/gtk.css gtk-4.0/gtk.css)
+# Órdenes en ~/.local/bin: nombre y fichero del repo
+BINS=("fijar:config/waybar/fijar.py" "aspecto:config/labwc/aspecto.sh")
 DATE="$(date +%Y%m%d%H%M%S)"
 mkdir -p "$HOME/.config"
 
@@ -39,10 +42,13 @@ if [ "${1:-}" = "--uninstall" ]; then
       fi
     fi
   done
-  if [ -L "$HOME/.local/bin/fijar" ] && [ "$(readlink "$HOME/.local/bin/fijar")" = "$REPO/config/waybar/fijar.py" ]; then
-    rm "$HOME/.local/bin/fijar"
-    echo "quitado el enlace $HOME/.local/bin/fijar"
-  fi
+  for b in "${BINS[@]}"; do
+    dst="$HOME/.local/bin/${b%%:*}"
+    if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$REPO/${b#*:}" ]; then
+      rm "$dst"
+      echo "quitado el enlace $dst"
+    fi
+  done
   exit 0
 fi
 
@@ -77,10 +83,13 @@ for f in "${FILES[@]}"; do
   echo "enlazado: $dst -> $src"
 done
 
-# El comando «fijar» (aplicaciones fijadas en la barra) y la barra con sus iconos
+# Las órdenes «fijar» (aplicaciones fijadas en la barra) y «aspecto» (escala y letra por sesión)
 mkdir -p "$HOME/.local/bin"
-if [ ! -e "$HOME/.local/bin/fijar" ]; then
-  ln -s "$REPO/config/waybar/fijar.py" "$HOME/.local/bin/fijar"
-  echo "enlazado: $HOME/.local/bin/fijar"
-fi
+for b in "${BINS[@]}"; do
+  dst="$HOME/.local/bin/${b%%:*}"
+  if [ ! -e "$dst" ]; then
+    ln -s "$REPO/${b#*:}" "$dst"
+    echo "enlazado: $dst"
+  fi
+done
 "$REPO/config/waybar/fijar.py" --regenerar || echo "aviso: no se pudo generar la barra de fijadas"
