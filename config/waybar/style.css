@@ -80,9 +80,15 @@ window#waybar {
   letter-spacing: 2px;
   padding: 0 14px;
 }
-#network, #tray, #custom-avisos {
+#battery, #network, #tray, #custom-avisos {
   padding: 0 9px;
   color: #9fccb6;
+}
+#battery.warning:not(.charging) {
+  color: #ffb347;
+}
+#battery.critical:not(.charging) {
+  color: #ff4d6d;
 }
 #temperature.critical {
   color: #ff4d6d;

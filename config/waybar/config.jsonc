@@ -5,8 +5,10 @@
 [
   {
     "name": "arriba",
-    // Solo en una pantalla: en hastur, la derecha (en las demás máquinas, en todas)
-    "output": "!HDMI-A-1",
+    // Solo en una pantalla: en hastur, la derecha (DP-3); en gloon, la del portátil (eDP-1).
+    // Por nombre y no excluyendo: en gloon HDMI-A-1 es la salida HDMI de la NVIDIA.
+    // En otra máquina sin ninguna de las dos, la barra no sale: añadir aquí su pantalla.
+    "output": ["DP-3", "eDP-1"],
     "layer": "top",
     "position": "top",
     "height": 30,
@@ -16,7 +18,7 @@
     "spacing": 8,
     "modules-left": ["ext/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["network", "tray", "custom/avisos"],
+    "modules-right": ["battery", "network", "tray", "custom/avisos"],
     "ext/workspaces": { "format": "{name}", "on-click": "activate", "sort-by-id": true },
     "clock": {
       "format": "{:%H:%M}",
@@ -30,6 +32,14 @@
       "tooltip-format": "{ifname} · {ipaddr}\nclic: red, wifi y VPN · derecho: conexiones",
       "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center network",
       "on-click-right": "nm-connection-editor"
+    },
+    // Batería (solo en un portátil: sin batería no sale)
+    "battery": {
+      "states": { "warning": 20, "critical": 10 },
+      "format": "BAT {capacity}%",
+      "format-charging": "BAT {capacity}% +",
+      "format-plugged": "BAT {capacity}% ●",
+      "tooltip-format": "{timeTo}"
     },
     "tray": { "spacing": 8 },
     "custom/avisos": {
