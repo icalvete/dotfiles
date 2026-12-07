@@ -57,7 +57,7 @@
     "margin-bottom": 10,
     "spacing": 6,
     "modules-center": ["custom/apps", "group/dock", "wlr/taskbar"],
-    "custom/apps": { "format": "◆", "on-click": "fuzzel", "tooltip": false },
+    "custom/apps": { "format": "◆", "on-click": "cd && fuzzel", "tooltip": false },
     "wlr/taskbar": {
       "format": "{icon}",
       "icon-size": 22,

@@ -105,7 +105,7 @@ def regenerate():
         modules.append(key)
         icon = icon_path(e["icon"])
         # Sin «interval», waybar 0.15 no llega a pintar la barra si hay módulos image en un grupo.
-        conf[key] = {"size": ICON_SIZE, "interval": 3600, "tooltip": True, "on-click": f"gtk-launch {app}"}
+        conf[key] = {"size": ICON_SIZE, "interval": 3600, "tooltip": True, "on-click": f"cd && gtk-launch {app}"}
         if icon:
             conf[key]["path"] = icon
     conf["group/dock"] = {"orientation": "horizontal", "modules": modules}
