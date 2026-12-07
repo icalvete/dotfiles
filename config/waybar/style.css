@@ -1,4 +1,4 @@
-/* waybar flotante: píldoras translúcidas, borde cobalto fino y brillo en lo activo */
+/* waybar flotante: píldoras translúcidas, borde esmeralda fino y brillo en lo activo */
 * {
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
@@ -8,16 +8,16 @@
 }
 window#waybar {
   background: transparent;
-  color: #b8c4d9;
+  color: #b8d9c9;
 }
 .modules-left, .modules-center, .modules-right {
-  background: rgba(6, 10, 22, 0.72);
-  border: 1px solid rgba(47, 107, 255, 0.35);
+  background: rgba(6, 16, 12, 0.72);
+  border: 1px solid rgba(16, 185, 129, 0.35);
   border-radius: 12px;
   padding: 0 6px;
 }
 #custom-apps {
-  color: #7aa2ff;
+  color: #6ee7b7;
   font-size: 20px;
   padding: 0 14px 0 12px;
 }
@@ -27,14 +27,14 @@ window#waybar {
 #dock {
   margin-right: 6px;
   padding-right: 6px;
-  border-right: 1px solid rgba(47, 107, 255, 0.35);
+  border-right: 1px solid rgba(16, 185, 129, 0.35);
 }
 #dock image {
   padding: 0 8px;
   margin: 5px 0;
 }
 #dock image:hover {
-  background: rgba(47, 107, 255, 0.25);
+  background: rgba(16, 185, 129, 0.25);
   border-radius: 8px;
 }
 #taskbar button {
@@ -44,32 +44,32 @@ window#waybar {
   border-bottom: 2px solid transparent;
 }
 #taskbar button.active {
-  border-bottom: 2px solid #2f6bff;
-  background: rgba(47, 107, 255, 0.18);
+  border-bottom: 2px solid #10b981;
+  background: rgba(16, 185, 129, 0.18);
 }
 #workspaces button {
   padding: 0 9px;
   margin: 4px 2px;
-  color: #56657f;
+  color: #567f6b;
   background: transparent;
   border-radius: 8px;
 }
 #workspaces button.focused, #workspaces button.active {
   color: #ffffff;
-  background: rgba(47, 107, 255, 0.85);
-  box-shadow: 0 0 10px rgba(47, 107, 255, 0.8);
+  background: rgba(16, 185, 129, 0.85);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
 }
 #workspaces button:hover {
   color: #ffffff;
-  background: rgba(47, 107, 255, 0.25);
+  background: rgba(16, 185, 129, 0.25);
 }
 #workspaces button.urgent {
   background: #ff4d6d;
   color: #ffffff;
 }
 #mode {
-  color: #04060c;
-  background: #7aa2ff;
+  color: #040a07;
+  background: #6ee7b7;
   border-radius: 8px;
   margin: 4px 2px;
   padding: 0 8px;
@@ -82,7 +82,7 @@ window#waybar {
 }
 #network, #tray, #custom-avisos {
   padding: 0 9px;
-  color: #9fb0cc;
+  color: #9fccb6;
 }
 #temperature.critical {
   color: #ff4d6d;

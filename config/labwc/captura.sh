@@ -17,7 +17,7 @@ if [ "${1:-}" = todo ]; then
 else
   command -v slurp >/dev/null || { notify-send "Captura" "Falta slurp para recortar; con Mayús+Imprimir se capturan las dos pantallas"; exit 1; }
   # -o: las pantallas valen como recuadros ya hechos (clic = pantalla entera)
-  zona="$(slurp -o -d -b 00000088 -c 2f6bffff -s 2f6bff22 -w 2 -f '%x,%y %wx%h')" || exit 0
+  zona="$(slurp -o -d -b 00000088 -c 10b981ff -s 10b98122 -w 2 -f '%x,%y %wx%h')" || exit 0
   grim -g "$zona" "$f" || exit 1
   x="${zona%%,*}"; tam="${zona#* }"
   if [ "$tam" = 1920x1200 ]; then que="$(pantalla "$x")"; else que="recorte de $tam"; fi

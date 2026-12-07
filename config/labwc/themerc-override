@@ -1,42 +1,42 @@
-# labwc: tema negro y cobalto, encima del tema por defecto (github.com/icalvete/dotfiles)
+# labwc: tema negro y esmeralda, encima del tema por defecto (github.com/icalvete/dotfiles)
 border.width: 1
 padding.height: 1
 window.button.width: 20
 window.button.height: 18
 
-window.active.border.color: #2f6bff
-window.inactive.border.color: #1a2338
-window.active.title.bg.color: #070b16
-window.inactive.title.bg.color: #04060c
-window.active.label.text.color: #c9d6ff
-window.inactive.label.text.color: #5b6a87
+window.active.border.color: #10b981
+window.inactive.border.color: #1a2e25
+window.active.title.bg.color: #07120d
+window.inactive.title.bg.color: #040a07
+window.active.label.text.color: #c9ffe6
+window.inactive.label.text.color: #5b8772
 window.label.text.justify: center
-window.active.button.unpressed.image.color: #7aa2ff
-window.inactive.button.unpressed.image.color: #3a4866
-window.active.button.hover.bg.color: #2f6bff33
+window.active.button.unpressed.image.color: #6ee7b7
+window.inactive.button.unpressed.image.color: #3a6652
+window.active.button.hover.bg.color: #10b98133
 window.active.shadow.size: 18
 window.inactive.shadow.size: 10
-window.active.shadow.color: #2f6bff40
+window.active.shadow.color: #10b98140
 window.inactive.shadow.color: #00000080
 
 menu.overlap.x: 0
 menu.width.min: 200
-menu.items.bg.color: #060a16
-menu.items.text.color: #b8c4d9
-menu.items.active.bg.color: #2f6bff
+menu.items.bg.color: #06100c
+menu.items.text.color: #b8d9c9
+menu.items.active.bg.color: #10b981
 menu.items.active.text.color: #ffffff
-menu.separator.color: #1a2338
+menu.separator.color: #1a2e25
 menu.border.width: 1
-menu.border.color: #2f6bff
+menu.border.color: #10b981
 
-osd.bg.color: #060a16
-osd.border.color: #2f6bff
+osd.bg.color: #06100c
+osd.border.color: #10b981
 osd.border.width: 1
-osd.label.text.color: #c9d6ff
-osd.window-switcher.style-classic.item.active.bg.color: #2f6bff33
-osd.window-switcher.style-classic.item.active.border.color: #2f6bff
+osd.label.text.color: #c9ffe6
+osd.window-switcher.style-classic.item.active.bg.color: #10b98133
+osd.window-switcher.style-classic.item.active.border.color: #10b981
 
-snapping.overlay.region.bg.color: #2f6bff22
-snapping.overlay.region.border.color: #2f6bff
-snapping.overlay.edge.bg.color: #2f6bff22
-snapping.overlay.edge.border.color: #2f6bff
+snapping.overlay.region.bg.color: #10b98122
+snapping.overlay.region.border.color: #10b981
+snapping.overlay.edge.bg.color: #10b98122
+snapping.overlay.edge.border.color: #10b981

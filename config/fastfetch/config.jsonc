@@ -1,7 +1,7 @@
-// fastfetch: logo pequeño y colores cobalto (github.com/icalvete/dotfiles, config/fastfetch)
+// fastfetch: logo pequeño y colores esmeralda (github.com/icalvete/dotfiles, config/fastfetch)
 {
-  "logo": { "type": "small", "color": { "1": "blue", "2": "bright_blue" } },
-  "display": { "separator": "  ", "color": { "keys": "bright_blue", "title": "white" } },
+  "logo": { "type": "small", "color": { "1": "green", "2": "bright_green" } },
+  "display": { "separator": "  ", "color": { "keys": "bright_green", "title": "white" } },
   "modules": [
     "title",
     { "type": "custom", "format": "─────────────────────────" },
